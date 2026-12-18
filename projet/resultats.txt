@@ -1,0 +1,69 @@
+
+## 1. Qui prédit le mieux la simulation ? (moyenne sur 5 cartes)
+
+p0=0.25 (surface brûlée moyenne : 4 cases)
+  loi des foyers seule (naïf)  Spearman 0.749 ± 0.011   top 10 % commun 0.32 ± 0.03
+  somme des probas entrantes   Spearman 0.703 ± 0.012   top 10 % commun 0.38 ± 0.04
+  PageRank                     Spearman 0.640 ± 0.016   top 10 % commun 0.38 ± 0.04
+  champ moyen                  Spearman 0.775 ± 0.008   top 10 % commun 0.53 ± 0.04
+
+p0=0.5 (surface brûlée moyenne : 56 cases)
+  loi des foyers seule (naïf)  Spearman 0.684 ± 0.038   top 10 % commun 0.20 ± 0.05
+  somme des probas entrantes   Spearman 0.740 ± 0.024   top 10 % commun 0.30 ± 0.05
+  PageRank                     Spearman 0.742 ± 0.014   top 10 % commun 0.26 ± 0.05
+  champ moyen                  Spearman 0.896 ± 0.012   top 10 % commun 0.53 ± 0.07
+
+p0=0.7 (surface brûlée moyenne : 223 cases)
+  loi des foyers seule (naïf)  Spearman 0.521 ± 0.060   top 10 % commun 0.18 ± 0.04
+  somme des probas entrantes   Spearman 0.593 ± 0.053   top 10 % commun 0.25 ± 0.05
+  PageRank                     Spearman 0.704 ± 0.019   top 10 % commun 0.27 ± 0.05
+  champ moyen                  Spearman 0.737 ± 0.044   top 10 % commun 0.37 ± 0.05
+
+p0=0.9 (surface brûlée moyenne : 634 cases)
+  loi des foyers seule (naïf)  Spearman 0.402 ± 0.098   top 10 % commun 0.13 ± 0.07
+  somme des probas entrantes   Spearman 0.474 ± 0.091   top 10 % commun 0.18 ± 0.08
+  PageRank                     Spearman 0.627 ± 0.051   top 10 % commun 0.24 ± 0.09
+  champ moyen                  Spearman 0.585 ± 0.091   top 10 % commun 0.31 ± 0.13
+
+## 2. Effet de l'amortissement de PageRank (p0=0.7)
+  alpha= 0.5: Spearman 0.603, top 10 % 0.25, 35 itérations
+  alpha=0.85: Spearman 0.704, top 10 % 0.27, 135 itérations
+  alpha=0.95: Spearman 0.746, top 10 % 0.31, 394 itérations
+  alpha=0.99: Spearman 0.683, top 10 % 0.23, 1770 itérations
+
+## 3. Le rayon spectral annonce-t-il les grands feux ? (carte 0)
+  p0=0.100  rayon=0.347  sans retour=0.302  feux > 10 % de la forêt : 0.000
+  p0=0.150  rayon=0.521  sans retour=0.453  feux > 10 % de la forêt : 0.000
+  p0=0.200  rayon=0.695  sans retour=0.604  feux > 10 % de la forêt : 0.000
+  p0=0.250  rayon=0.868  sans retour=0.754  feux > 10 % de la forêt : 0.000
+  p0=0.300  rayon=1.042  sans retour=0.905  feux > 10 % de la forêt : 0.000
+  p0=0.350  rayon=1.215  sans retour=1.056  feux > 10 % de la forêt : 0.000
+  p0=0.400  rayon=1.389  sans retour=1.207  feux > 10 % de la forêt : 0.000
+  p0=0.450  rayon=1.563  sans retour=1.358  feux > 10 % de la forêt : 0.000
+  p0=0.500  rayon=1.736  sans retour=1.509  feux > 10 % de la forêt : 0.004
+  p0=0.550  rayon=1.910  sans retour=1.660  feux > 10 % de la forêt : 0.027
+  p0=0.600  rayon=2.084  sans retour=1.811  feux > 10 % de la forêt : 0.066
+  p0=0.650  rayon=2.257  sans retour=1.962  feux > 10 % de la forêt : 0.134
+  p0=0.700  rayon=2.431  sans retour=2.112  feux > 10 % de la forêt : 0.233
+  p0=0.750  rayon=2.583  sans retour=2.244  feux > 10 % de la forêt : 0.351
+  p0=0.800  rayon=2.726  sans retour=2.368  feux > 10 % de la forêt : 0.445
+  p0=0.850  rayon=2.869  sans retour=2.491  feux > 10 % de la forêt : 0.531
+  p0=0.900  rayon=3.011  sans retour=2.614  feux > 10 % de la forêt : 0.613
+  p0=0.950  rayon=3.153  sans retour=2.737  feux > 10 % de la forêt : 0.667
+  p0=1.000  rayon=3.294  sans retour=2.859  feux > 10 % de la forêt : 0.715
+  p0=1.050  rayon=3.436  sans retour=2.982  feux > 10 % de la forêt : 0.755
+  p0=1.100  rayon=3.577  sans retour=3.104  feux > 10 % de la forêt : 0.794
+  p0=1.150  rayon=3.718  sans retour=3.226  feux > 10 % de la forêt : 0.820
+  p0=1.200  rayon=3.859  sans retour=3.348  feux > 10 % de la forêt : 0.851
+
+## 4. Où placer 150 cases de pare-feu ? (p0=0.7, 5 cartes)
+  au hasard                              surface sauvée  29.4 % ± 4.0 | foyers supprimés  4.4 % | confinement seul  25.7 % ± 3.9
+  PageRank                               surface sauvée  48.3 % ± 5.8 | foyers supprimés 14.6 % | confinement seul  38.9 % ± 3.8
+  Monte Carlo (cases les plus brûlées)   surface sauvée  29.3 % ± 3.2 | foyers supprimés  6.4 % | confinement seul  26.3 % ± 3.5
+  glouton spectral                       surface sauvée  37.5 % ± 5.0 | foyers supprimés  6.4 % | confinement seul  31.2 % ± 2.7
+  bande droite au milieu                 surface sauvée  24.6 % ± 8.0 | foyers supprimés  3.4 % | confinement seul  21.7 % ± 6.8
+
+## 5. Effet de la force du vent (p0=0.7, 5 cartes)
+  force 0.0: surface 2848 cases | PageRank Spearman 0.656 | champ moyen Spearman 0.843
+  force 1.0: surface 223 cases | PageRank Spearman 0.704 | champ moyen Spearman 0.737
+  force 3.0: surface 24 cases | PageRank Spearman 0.764 | champ moyen Spearman 0.916
