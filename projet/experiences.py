@@ -4,6 +4,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import ListedColormap
+from matplotlib.patches import Patch
 from scipy.stats import spearmanr
 
 from feu import EAU, PRAIRIE, generer_carte, loi_depart, matrice_propagation
@@ -174,13 +175,28 @@ def figure_cartes():
     carte = generer_carte(graine=0)
     Q, s = matrice_propagation(carte, p0=0.7), loi_depart(carte)
     verite = simuler(Q, s, essais=8000)[0]
-    images = [("carte (vent vers l'est)", carte), ("simulation", verite),
-              ("PageRank", pagerank(transition(Q), s)[0]), ("champ moyen", champ_moyen(Q, s)[0])]
-    fig, axes = plt.subplots(1, 4, figsize=(16, 4.3))
-    for ax, (titre, image) in zip(axes, images):
-        ax.imshow(image.reshape(carte.shape), cmap=COULEURS if image is carte else "inferno")
-        ax.set_title(titre)
+    masque = carte.ravel() != EAU
+    predictions = [("simulation (référence)", verite),
+                   ("PageRank", pagerank(transition(Q), s)[0]),
+                   ("champ moyen", champ_moyen(Q, s)[0])]
+    fig, axes = plt.subplots(1, 4, figsize=(17, 4.6))
+    axes[0].imshow(carte, cmap=COULEURS, vmin=0, vmax=3)
+    axes[0].set_title("carte (vent vers l'est, 2 ponts)")
+    axes[0].legend(handles=[Patch(color=COULEURS(k / 3), label=nom) for k, nom in
+                            enumerate(["eau", "prairie", "feuillus", "résineux"])],
+                   loc="lower left", fontsize=7)
+    for ax, (titre, image) in zip(axes[1:], predictions):
+        grille = np.ma.masked_where(~masque.reshape(carte.shape), image.reshape(carte.shape))
+        cmap = plt.get_cmap("inferno").copy()
+        cmap.set_bad("#9aa0a6")  # eau en gris : à ne pas confondre avec un risque nul
+        rho = "" if image is verite else f" (Spearman {spearmanr(image[masque], verite[masque])[0]:.2f})"
+        vignette = ax.imshow(grille, cmap=cmap)
+        ax.set_title(titre + rho)
+        fig.colorbar(vignette, ax=ax, fraction=0.046)
+    for ax in axes:
         ax.axis("off")
+    fig.suptitle("p0 = 0.7 : chaque panneau a sa propre échelle (PageRank somme à 1, "
+                 "les autres sont des probabilités)", fontsize=9)
     fig.tight_layout()
     fig.savefig("figures/cartes.png", dpi=130)
 
